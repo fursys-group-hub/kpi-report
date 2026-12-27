@@ -106,6 +106,7 @@ function patchProductMonthly(html, ym, prod) {
 
 function patchAllArrays(html, year, idx, data) {
   const { salesKr, salesVn, totalKr, totalVn, kr, vn } = data;
+  const hasSales = salesKr + salesVn > 0;   // DB에 매출량이 아직 없으면 기존 값 유지 (0으로 덮어쓰지 않음)
 
   const lines = html.split('\n');
   let in2026 = false;
@@ -142,8 +143,8 @@ function patchAllArrays(html, year, idx, data) {
     };
 
     if (section === 'sales') {
-      if (t.startsWith('kr:')  && !salesKrDone) { lines[i] = setIdx(l, salesKr); salesKrDone = true; }
-      if (t.startsWith('vn:')  && !salesVnDone) { lines[i] = setIdx(l, salesVn); salesVnDone = true; }
+      if (t.startsWith('kr:')  && !salesKrDone) { if (hasSales) lines[i] = setIdx(l, salesKr); salesKrDone = true; }
+      if (t.startsWith('vn:')  && !salesVnDone) { if (hasSales) lines[i] = setIdx(l, salesVn); salesVnDone = true; }
     } else if (section === 'judgement') {
       if (t.startsWith('kr:')  && !judgKrDone) { lines[i] = setIdx(l, totalKr); judgKrDone = true; }
       if (t.startsWith('vn:')  && !judgVnDone) { lines[i] = setIdx(l, totalVn); judgVnDone = true; }
