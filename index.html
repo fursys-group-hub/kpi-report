@@ -319,6 +319,38 @@ body {
             style="min-height:130px;background:var(--sidiz-dark);border:1px solid var(--border);border-radius:6px;color:var(--text-primary);font-size:12px;padding:10px;outline:none;font-family:'Noto Sans KR',sans-serif;line-height:1.8;word-break:break-all"
             oninput="localStorage.setItem('costSpecialNote',this.innerHTML)"
           ></div>
+          <!-- 특이사항 근거 자료 (2026-11): T90 중심봉 소음 개선 — 클릭 시 펼침 -->
+          <details class="ev-box">
+            <summary>🔧 T90 중심봉 소음 개선 내용 <span>개선 완료 · 26.11.03 입고</span></summary>
+            <div class="ev-body">
+              <table>
+                <tr><th>증상</th><td>중심봉을 하단에 두고 틸팅할 때 소음 발생 (약 6개월 사용 후 재발)</td></tr>
+                <tr><th>개선 내용</th><td>중심봉 내부 구조 변경 — 튜브가이드 유격 완화로 소음 발생 억제</td></tr>
+                <tr><th>적용 현황</th><td>개선품 26.11.03 입고, 창고·공장 재고 교체 완료</td></tr>
+                <tr><th>비용</th><td>10월 488만(5건) → 11월 98만(1건) · 11월 1건은 개선 전 생산품(26.09.14)</td></tr>
+                <tr><th>개선 후 클레임</th><td><b>개선 후 생산품의 중심봉 소음 클레임 0건</b> (26.12.28 회수분까지, 생산일 확인 건 기준) · 장기 사용 효과는 모니터링 중</td></tr>
+              </table>
+              <div class="ev-img">
+                <figure><img src="img/t90-gas-before.png" alt="개선 전 튜브가이드 단면"><figcaption>개선 전</figcaption></figure>
+                <b>→</b>
+                <figure><img src="img/t90-gas-after.png" alt="개선 후 튜브가이드 단면"><figcaption>개선 후</figcaption></figure>
+              </div>
+            </div>
+          </details>
+          <style>
+            .ev-box{margin-top:8px;background:var(--sidiz-dark);border:1px solid var(--border);border-radius:6px;font-size:12px}
+            .ev-box summary{cursor:pointer;padding:9px 12px;font-weight:700;color:var(--sidiz-blue)}
+            .ev-box summary span{margin-left:8px;font-weight:400;font-size:11px;color:var(--text-muted)}
+            .ev-body{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding:4px 12px 14px}
+            .ev-body table{flex:1 1 420px;border-collapse:collapse;line-height:1.7}
+            .ev-body th{width:96px;text-align:left;vertical-align:top;padding:6px 8px 6px 0;color:var(--text-secondary);white-space:nowrap}
+            .ev-body td{padding:6px 0}
+            .ev-body tr+tr>*{border-top:1px solid var(--border)}
+            .ev-img{display:flex;align-items:center;gap:12px;font-size:18px}
+            .ev-img figure{margin:0;text-align:center}
+            .ev-img img{height:170px;display:block;background:#fff;border-radius:6px}
+            .ev-img figcaption{font-size:11px;font-weight:700;margin-top:4px}
+          </style>
           <div style="font-size:10px;color:var(--text-muted);margin-top:5px">텍스트 선택 후 위 버튼으로 굵게·색상 강조 적용 가능 · 작성 내용은 자동 저장되어 1~2분 후 모든 사람에게 보입니다</div>
         </div>
         <div style="border-top:1px solid var(--border);padding-top:16px">
